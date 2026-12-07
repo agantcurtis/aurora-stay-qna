@@ -1,3 +1,4 @@
+import os
 
 import streamlit as st
 import requests
@@ -7,7 +8,7 @@ import requests
 # Configuration
 # ---------------------------------------------------------
 
-BACKEND_URL = "http://localhost:7860"
+BACKEND_URL = os.getenv("BACKEND_URL", "http://localhost:7860").rstrip("/")
 
 
 # ---------------------------------------------------------
@@ -71,6 +72,7 @@ st.write("Ask a question about Aurora Stays policies.")
 response_type = st.radio(
     "Response mode",
     ["Answer only", "Answer + Relevant Chunks"],
+    index=1,
     horizontal=True
 )
 
